@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KuotaFit — Marketplace Kuota Independen</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            300: '#C4B5FD',
+                            400: '#A78BFA',
+                            500: '#8B5CF6',
+                            600: '#6D28D9',
+                            700: '#5B21B6',
+                            800: '#4C1D95',
+                            900: '#2E1065',
+                            950: '#1E0A3C',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(109, 40, 217, 0.12)',
+                        'card': '0 4px 20px -2px rgba(46, 16, 101, 0.06)',
+                        'glow': '0 8px 25px -5px rgba(109, 40, 217, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8FF;
+            color: #1E0A3C;
+            overflow-x: hidden;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-brand-200 selection:text-brand-950">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-100 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="4" y="14" width="3.2" height="6" rx="1.2" opacity="0.75"/>
+                        <rect x="10.4" y="9" width="3.2" height="11" rx="1.2" opacity="0.9"/>
+                        <rect x="16.8" y="4" width="3.2" height="16" rx="1.2"/>
+                    </svg>
+                </div>
+                <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-brand-950">KuotaFit</span>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1.5 bg-brand-50/70 p-1.5 rounded-2xl border border-brand-100">
+                <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Beranda</button>
+                <button onclick="navigateTo('promo')" id="nav-promo" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Promo</button>
+                <button onclick="navigateTo('katalog')" id="nav-katalog" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Katalog</button>
+                <button onclick="navigateTo('lacak')" id="nav-lacak" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Lacak</button>
+                <button onclick="navigateTo('admin')" id="nav-admin" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+                    <span>Admin Demo</span>
+                    <span id="admin-badge-desktop" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-brand-600 text-white rounded-full">0</span>
+                </button>
+            </nav>
+
+            <!-- Desktop Right CTA & Mobile Menu Button -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="openWhatsAppModal()" class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-brand-50 text-brand-900 border border-brand-200 font-semibold text-sm shadow-sm transition-all active:scale-95">
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button onclick="toggleMobileDrawer(true)" class="md:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200 font-semibold text-sm transition-all active:scale-95" aria-label="Buka Menu">
+                    <svg class="w-5 h-5 text-brand-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <span>Menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
+    <div id="mobile-drawer-overlay" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-50 bg-brand-950/50 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="mobile-drawer" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[85vw] bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+        <div>
+            <div class="flex items-center justify-between pb-5 border-b border-brand-100">
+                <span class="font-display font-bold text-lg text-brand-950">Jelajahi KuotaFit</span>
+                <button onclick="toggleMobileDrawer(false)" class="p-2 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100" aria-label="Tutup menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="mt-6 space-y-2">
+                <button onclick="navigateTo('home'); toggleMobileDrawer(false);" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-brand-50/50 hover:bg-brand-100/70 text-brand-950 font-semibold transition-all">
+                    <span>Beranda</span>
+                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button onclick="navigateTo('promo'); toggleMobileDrawer(false);" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-brand-50/50 hover:bg-brand-100/70 text-brand-950 font-semibold transition-all">
+                    <span>Promo</span>
+                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button onclick="navigateTo('katalog'); toggleMobileDrawer(false);" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-brand-50/50 hover:bg-brand-100/70 text-brand-950 font-semibold transition-all">
+                    <span>Katalog</span>
+                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button onclick="navigateTo('lacak'); toggleMobileDrawer(false);" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-brand-50/50 hover:bg-brand-100/70 text-brand-950 font-semibold transition-all">
+                    <span>Lacak Pesanan</span>
+                    <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button onclick="toggleMobileDrawer(false); openWhatsAppModal();" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold transition-all">
+                    <span>WhatsApp</span>
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="pt-3 border-t border-brand-100">
+                    <button onclick="navigateTo('admin'); toggleMobileDrawer(false);" class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-brand-900 text-white font-semibold transition-all">
+                        <span>Panel Admin (F6)</span>
+                        <span id="admin-badge-mobile" class="px-2 py-0.5 text-xs font-bold bg-brand-500 rounded-full">0</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <button onclick="toggleMobileDrawer(false)" class="w-full py-3 rounded-xl border border-brand-200 text-brand-700 font-semibold text-sm hover:bg-brand-50 transition-all">
+            Tutup menu
+        </button>
+    </aside>
+
+    <!-- ==================== MAIN DYNAMIC APP CONTAINER ==================== -->
+    <main id="app-content" class="flex-1 w-full">
+        <!-- Views are rendered dynamically via JS -->
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-brand-950 text-white mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-brand-800/80">
+                <div class="max-w-md">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="4" y="14" width="3.2" height="6" rx="1.2" opacity="0.75"/>
+                                <rect x="10.4" y="9" width="3.2" height="11" rx="1.2" opacity="0.9"/>
+                                <rect x="16.8" y="4" width="3.2" height="16" rx="1.2"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl tracking-tight">KuotaFit</span>
+                    </div>
+                    <p class="font-semibold text-brand-100 text-sm mb-1.5">Kuota Lebih Hemat, Dompet Lebih Sehat.</p>
+                    <p class="text-brand-300 text-xs leading-relaxed">
+                        Marketplace independen. Tidak berafiliasi dengan operator seluler mana pun. Seluruh harga dan data pada versi MVP ini bersifat ilustratif untuk simulasi.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-brand-200">
+                    <button onclick="navigateTo('home')" class="hover:text-white transition-colors">Beranda</button>
+                    <button onclick="navigateTo('promo')" class="hover:text-white transition-colors">Promo</button>
+                    <button onclick="navigateTo('katalog')" class="hover:text-white transition-colors">Katalog</button>
+                    <button onclick="navigateTo('lacak')" class="hover:text-white transition-colors">Lacak Pesanan</button>
+                    <button onclick="scrollToFAQ()" class="hover:text-white transition-colors">Bantuan</button>
+                    <button onclick="navigateTo('admin')" class="text-brand-300 hover:text-white transition-colors underline decoration-brand-500 underline-offset-4">Panel Admin MVP</button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-400">
+                <p>&copy; 2026 KuotaFit &middot; Marketplace paket internet</p>
+                <p>MVP Release 1 &middot; Proses Konfirmasi Semi-Manual</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP PREVIEW MODAL ==================== -->
+    <div id="wa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-950/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-brand-100 fade-in relative">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-brand-950 leading-tight">Lanjut lewat WhatsApp</h3>
+                        <p class="text-xs font-medium text-brand-600">Pratinjau pesan data contoh</p>
+                    </div>
+                </div>
+                <button onclick="closeWhatsAppModal()" class="p-2 rounded-xl text-gray-400 hover:text-brand-900 hover:bg-brand-50 transition-colors" aria-label="Tutup modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Message Preview Box -->
+            <div class="bg-brand-50/80 border border-brand-200/80 rounded-2xl p-4 mb-4 relative">
+                <p id="wa-preview-text" class="text-sm text-brand-950 leading-relaxed font-medium select-all"></p>
+            </div>
+
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs mb-5">
+                <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Demo ini tidak terhubung ke nomor admin. Pesan tidak dikirim otomatis.</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="copyWhatsAppMessage()" class="w-full py-3 px-4 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 font-semibold text-sm border border-brand-200 flex items-center justify-center gap-2 transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    <span>Salin Pesan</span>
+                </button>
+                <button onclick="simulateOpenWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-glow flex items-center justify-center gap-2 transition-all active:scale-95">
+                    <span>Buka WhatsApp</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // ==========================================
+        // 1. STATE & DATA CATALOG (From Figma & Report)
+        // ==========================================
+        const STORAGE_KEY = 'kuotafit_mvp_demo_v1';
+
+        const initialPackages = [
+            {
+                id: 'pkg-3gb',
+                operator: 'Operator B',
+                quotaGB: 3,
+                quotaLabel: '3 GB',
+                durationDays: 7,
+                durationLabel: '7 hari',
+                refPrice: 19000,
+                price: 16000,
+                isPromo: false,
+                popularity: 75,
+                available: true,
+                priceUpdated: false,
+                refSource: 'Aplikasi Operator B (Paket Utama 7 Hari)',
+                description: 'Paket hemat jangka pendek untuk kebutuhan darurat, chat, dan tugas ringan selama seminggu.'
+            },
+            {
+                id: 'pkg-5gb',
+                operator: 'Operator A',
+                quotaGB: 5,
+                quotaLabel: '5 GB',
+                durationDays: 30,
+                durationLabel: '30 hari',
+                refPrice: 30000,
+                price: 29500,
+                isPromo: true,
+                popularity: 98,
+                available: true,
+                priceUpdated: false,
+                refSource: 'Aplikasi Operator A (Kuota Utama 30 Hari)',
+                description: 'Untuk kuliah, kerja, dan aktivitas online sehari-hari. Pilihan paling favorit mahasiswa dengan Wi-Fi kampus.'
+            },
+            {
+                id: 'pkg-8gb',
+                operator: 'Operator C',
+                quotaGB: 8,
+                quotaLabel: '8 GB',
+                durationDays: 14,
+                durationLabel: '14 hari',
+                refPrice: 39000,
+                price: 34500,
+                isPromo: false,
+                popularity: 80,
+                available: true,
+                priceUpdated: false,
+                refSource: 'Aplikasi Operator C (Kuota Utama 14 Hari)',
+                description: 'Pas untuk kebutuhan dua mingguan seperti meeting daring, browsing materi, dan media sosial.'
+            },
+            {
+                id: 'pkg-10gb',
+                operator: 'Operator B',
+                quotaGB: 10,
+                quotaLabel: '10 GB',
+                durationDays: 30,
+                durationLabel: '30 hari',
+                refPrice: 52000,
+                price: 47000,
+                isPromo: true,
+                popularity: 94,
+                available: true,
+                priceUpdated: false,
+                refSource: 'Aplikasi Operator B (Kuota Utama 30 Hari)',
+                description: 'Ideal untuk pekerja awal karier dan mahasiswa aktif yang rutin mengakses hotspot dan streaming ringan.'
+            },
+            {
+                id: 'pkg-15gb',
+                operator: 'Operator A',
+                quotaGB: 15,
+                quotaLabel: '15 GB',
+                durationDays: 30,
+                durationLabel: '30 hari',
+                refPrice: 72000,
+                price: 64000,
+                isPromo: true,
+                popularity: 88,
+                available: true,
+                priceUpdated: false,
+                refSource: 'Aplikasi Operator A (Kuota Utama 30 Hari)',
+                description: 'Kuota lega sebulan penuh untuk kuliah hybrid, kelas online, dan hiburan tanpa khawatir cepat habis.'
+            },
+            {
+                id: 'pkg-25gb',
+                operator: 'Operator C',
+                quotaGB: 25,
+                quotaLabel: '25 GB',
+                durationDays: 30,
+                durationLabel: '30 hari',
+                refPrice: 105000,
+                price: 92000,
+                isPromo: true,
+                popularity: 91,
+                available: true,
+                priceUpdated: false,
+                refSource: 'Aplikasi Operator C (Kuota Utama 30 Hari)',
+                description: 'Paket ekstra besar untuk freelancer, kerja remote, unggah berkas besar, dan streaming intensif.'
+            }
+        ];
+
+        const initialOrders = [
+            {
+                id: 'KF-DEMO-0001',
+                packageId: 'pkg-5gb',
+                packageName: 'Paket Internet 5 GB',
+                operator: 'Operator A',
+                durationLabel: '30 hari',
+                price: 29500,
+                customerName: 'Nadia Putri',
+                waNumber: '08XX-1234-5678',
+                targetNumber: '08XX-9876-5432',
+                notes: 'Mohon diproses segera ya min',
+                status: 'Menunggu Konfirmasi',
+                createdAt: 'Baru saja (Contoh)'
+            }
+        ];
+
+        // Demo Personas from Figma & Product Report (Bab 2.3 & Lampiran B) - Masked Numbers Only
+        const demoPersonas = [
+            {
+                id: 'nadia',
+                label: 'Nadia Putri (Contoh Figma)',
+                role: 'Mahasiswa',
+                name: 'Nadia Putri',
+                waNumber: '08XX-1234-5678',
+                targetNumber: '08XX-9876-5432',
+                recommendedPkgId: 'pkg-5gb'
+            },
+            {
+                id: 'dina',
+                label: 'Dina (Persona Mahasiswa)',
+                role: 'Mahasiswa 20 thn · Budget Rp30rb',
+                name: 'Dina (Simulasi)',
+                waNumber: '08XX-XXXX-0001',
+                targetNumber: '08XX-XXXX-0001',
+                recommendedPkgId: 'pkg-5gb'
+            },
+            {
+                id: 'raka',
+                label: 'Raka (Persona Pekerja Muda)',
+                role: 'Pekerja Awal Karier · Budget Rp50rb',
+                name: 'Raka (Simulasi)',
+                waNumber: '08XX-XXXX-0002',
+                targetNumber: '08XX-XXXX-0002',
+                recommendedPkgId: 'pkg-10gb'
+            },
+            {
+                id: 'sinta',
+                label: 'Sinta (Persona Freelancer)',
+                role: 'Freelancer Remote · Kuota Besar',
+                name: 'Sinta (Simulasi)',
+                waNumber: '08XX-XXXX-0003',
+                targetNumber: '08XX-XXXX-0003',
+                recommendedPkgId: 'pkg-25gb'
+            }
+        ];
+
+        const faqData = [
+            {
+                q: 'Apakah KuotaFit bagian dari operator seluler?',
+                a: 'Tidak. KuotaFit adalah marketplace independen dan tidak berafiliasi dengan operator seluler mana pun. Operator mengatur jaringan dan ketentuan paket, sedangkan KuotaFit menyediakan penawaran paket lintas operator dan layanan konfirmasi pesanan.'
+            },
+            {
+                q: 'Apakah harga paket bisa berubah?',
+                a: 'Ya, harga paket mengikuti ketersediaan dan ketentuan pemasok digital. Karena itu, pada versi MVP ini admin akan selalu memverifikasi harga akhir dan stok terlebih dahulu melalui WhatsApp sebelum kamu melakukan pembayaran.'
+            },
+            {
+                q: 'Bagaimana cara memesan paket?',
+                a: 'Cukup 3 langkah mudah: (1) Cari dan pilih paket di Katalog atau Promo, (2) Isi form simulasi pesanan dengan data contoh atau langsung klik tombol WhatsApp, dan (3) Tunggu konfirmasi admin untuk pengecekan nomor tujuan serta instruksi lanjutan.'
+            }
+        ];
+
+        // Global Reactive App State
+        const state = {
+            currentView: 'home', // 'home' | 'promo' | 'katalog' | 'lacak' | 'detail' | 'checkout' | 'confirmation' | 'admin'
+            packages: JSON.parse(JSON.stringify(initialPackages)),
+            selectedPackageId: 'pkg-5gb',
+            selectedPersonaId: 'nadia',
+            // Catalog Filters
+            searchQuery: '',
+            filterOperator: 'all',
+            filterQuota: 'all',
+            filterDuration: 'all',
+            filterBudget: 'all',
+            sortBy: 'cheapest', // 'cheapest' | 'popular'
+            mobileFilterOpen: false,
+            // Track Order Query
+            trackQuery: 'KF-DEMO-0001',
+            // FAQ state
+            openFaqIndex: 0,
+            // Checkout form data (strictly masked demo examples matching Figma)
+            checkoutForm: {
+                name: 'Nadia Putri',
+                waNumber: '08XX-1234-5678',
+                targetNumber: '08XX-9876-5432',
+                notes: ''
+            },
+            formErrors: {},
+            // Orders History (for Confirmation, Track Order & F6 Admin Panel - Masked Demo Data)
+            orders: JSON.parse(JSON.stringify(initialOrders)),
+            activeOrderId: 'KF-DEMO-0001'
+        };
+
+        // ==========================================
+        // 2. UTILITY FUNCTIONS & STORAGE PERSISTENCE
+        // ==========================================
+        function saveStateToStorage() {
+            try {
+                const payload = {
+                    packages: state.packages,
+                    orders: state.orders,
+                    activeOrderId: state.activeOrderId
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (err) {
+                // Ignore storage restrictions
+            }
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (!saved) return;
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed.packages) && parsed.packages.length === initialPackages.length) {
+                    state.packages = parsed.packages;
+                }
+                if (Array.isArray(parsed.orders) && parsed.orders.length > 0) {
+                    state.orders = parsed.orders;
+                    state.activeOrderId = parsed.activeOrderId || parsed.orders[0].id;
+                    state.trackQuery = state.activeOrderId;
+                }
+            } catch (err) {
+                // Fallback safely to defaults
+            }
+        }
+
+        function resetDemoData() {
+            state.packages = JSON.parse(JSON.stringify(initialPackages));
+            state.orders = JSON.parse(JSON.stringify(initialOrders));
+            state.activeOrderId = 'KF-DEMO-0001';
+            state.trackQuery = 'KF-DEMO-0001';
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {
+                // Ignore
+            }
+            renderApp();
+            showToast('Data simulasi berhasil direset ke kondisi awal.', 'success');
+        }
+
+        function formatRupiah(amount) {
+            return 'Rp' + Number(amount).toLocaleString('id-ID');
+        }
+
+        function getPackageById(id) {
+            return state.packages.find(p => p.id === id) || state.packages[1];
+        }
+
+        function getSavings(pkg) {
+            return Math.max(0, pkg.refPrice - pkg.price);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-emerald-900 border-emerald-700 text-white' :
+                            type === 'warning' ? 'bg-amber-900 border-amber-700 text-white' :
+                            'bg-brand-950 border-brand-800 text-white';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium fade-in ${bgClass}`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : type === 'warning' ? 'bg-amber-400' : 'bg-brand-400'} shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+
+        // ==========================================
+        // 3. NAVIGATION & DRAWER CONTROLS
+        // ==========================================
+        function navigateTo(view, packageId = null) {
+            if (packageId) {
+                state.selectedPackageId = packageId;
+            }
+            state.currentView = view;
+            state.formErrors = {};
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToFAQ() {
+            if (state.currentView !== 'home') {
+                state.currentView = 'home';
+                renderApp();
+            }
+            setTimeout(() => {
+                const faqEl = document.getElementById('faq-section');
+                if (faqEl) faqEl.scrollIntoView({ behavior: 'smooth' });
+            }, 80);
+        }
+
+        function toggleMobileDrawer(open) {
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('mobile-drawer-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function updateNavbarActive() {
+            const navMap = {
+                home: 'nav-home',
+                promo: 'nav-promo',
+                katalog: 'nav-katalog',
+                lacak: 'nav-lacak',
+                detail: 'nav-katalog',
+                checkout: 'nav-katalog',
+                confirmation: 'nav-katalog',
+                admin: 'nav-admin'
+            };
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-brand-700', 'shadow-xs');
+                btn.classList.add('text-gray-600', 'hover:text-brand-900');
+            });
+
+            const activeBtn = document.getElementById(navMap[state.currentView]);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-600', 'hover:text-brand-900');
+                activeBtn.classList.add('bg-white', 'text-brand-700', 'shadow-xs');
+            }
+
+            const pendingCount = state.orders.filter(o => o.status === 'Menunggu Konfirmasi').length;
+            const desktopBadge = document.getElementById('admin-badge-desktop');
+            const mobileBadge = document.getElementById('admin-badge-mobile');
+            if (desktopBadge) {
+                desktopBadge.textContent = pendingCount;
+                desktopBadge.classList.toggle('hidden', pendingCount === 0);
+            }
+            if (mobileBadge) {
+                mobileBadge.textContent = pendingCount;
+            }
+        }
+
+        // ==========================================
+        // 4. WHATSAPP MODAL LOGIC (Matches Page 14)
+        // ==========================================
+        let currentWaMessage = '';
+
+        function openWhatsAppModal(context = null) {
+            let msg = '';
+            if (context && context.type === 'order') {
+                const order = state.orders.find(o => o.id === context.orderId) || state.orders[0];
+                const pkg = getPackageById(order.packageId);
+                msg = `Halo KuotaFit, saya ${order.customerName}. Saya ingin memesan paket ${pkg.quotaLabel} seharga ${formatRupiah(order.price)} untuk nomor ${order.targetNumber}. Referensi: ${order.id}.`;
+            } else if (context && context.type === 'package') {
+                const pkg = getPackageById(context.packageId);
+                msg = `Halo KuotaFit, saya ${state.checkoutForm.name || 'Nadia Putri'}. Saya ingin menanyakan ketersediaan paket ${pkg.quotaLabel} (${pkg.operator}, ${pkg.durationLabel}) seharga ${formatRupiah(pkg.price)}.`;
+            } else {
+                const pkg = getPackageById(state.selectedPackageId);
+                msg = `Halo KuotaFit, saya ${state.checkoutForm.name || 'Nadia Putri'}. Saya ingin memesan paket ${pkg.quotaLabel} seharga ${formatRupiah(pkg.price)} untuk nomor ${state.checkoutForm.targetNumber || '08XX-9876-5432'}. Referensi: ${state.activeOrderId}.`;
+            }
+
+            currentWaMessage = msg;
+            document.getElementById('wa-preview-text').textContent = msg;
+            const modal = document.getElementById('wa-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWhatsAppModal() {
+            const modal = document.getElementById('wa-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyWhatsAppMessage() {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = currentWaMessage;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Teks pesan WhatsApp berhasil disalin!', 'success');
+            } catch (err) {
+                showToast('Gagal menyalin pesan otomatis.', 'warning');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function simulateOpenWhatsApp() {
+            copyWhatsAppMessage();
+            closeWhatsAppModal();
+            showToast('Simulasi: Pesan siap ditempel ke chat WhatsApp Admin.', 'info');
+        }
+
+        // ==========================================
+        // 5. REUSABLE COMPONENTS
+        // ==========================================
+        function renderStepper(currentStep) {
+            const steps = [
+                { num: 1, label: 'Detail' },
+                { num: 2, label: 'Checkout' },
+                { num: 3, label: 'Konfirmasi' }
+            ];
+
+            return `
+                <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold mb-6 overflow-x-auto no-scrollbar py-1">
+                    ${steps.map((s, idx) => {
+                        const isCompleted = s.num < currentStep;
+                        const isActive = s.num === currentStep;
+                        let badgeStyle = 'bg-brand-100 text-brand-400';
+                        let textStyle = 'text-gray-400';
+                        if (isCompleted) {
+                            badgeStyle = 'bg-emerald-500 text-white';
+                            textStyle = 'text-emerald-700';
+                        } else if (isActive) {
+                            badgeStyle = 'bg-brand-600 text-white shadow-xs';
+                            textStyle = 'text-brand-950 font-bold';
+                        }
+                        return `
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${badgeStyle}">
+                                    ${isCompleted ? '✓' : s.num}
+                                </span>
+                                <span class="${textStyle}">${s.label}</span>
+                            </div>
+                            ${idx < steps.length - 1 ? `<span class="text-brand-300 font-bold">&rsaquo;</span>` : ''}
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderPackageCard(pkg, variant = 'catalog') {
+            const savings = getSavings(pkg);
+            const pricePerGB = Math.round(pkg.price / pkg.quotaGB);
+            const isUnavailable = !pkg.available;
+
+            let badgeHtml = '';
+            if (isUnavailable) {
+                badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-bold">Stok Habis</span>';
+            } else if (pkg.priceUpdated) {
+                badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold border border-amber-200">Harga Diperbarui</span>';
+            } else if (pkg.isPromo && variant === 'promo') {
+                badgeHtml = '<span class="px-2.5 py-1 rounded-full bg-brand-100 text-brand-700 text-[11px] font-bold">Promo</span>';
+            }
+
+            return `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border ${isUnavailable ? 'border-gray-200 opacity-75' : 'border-brand-100 hover:border-brand-300 hover:shadow-card hover:-translate-y-1'} transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 flex flex-col items-end gap-1.5">
+                        ${badgeHtml}
+                    </div>
+
+                    <div>
+                        <!-- Operator Badge -->
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-brand-50 text-brand-800 text-xs font-semibold mb-4">
+                            <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                                <line x1="12" y1="18" x2="12.01" y2="18"/>
+                            </svg>
+                            <span>${pkg.operator}</span>
+                        </div>
+
+                        <!-- Quota & Duration -->
+                        <div class="mb-4 pb-4 border-b border-brand-100/80">
+                            <h3 class="text-3xl font-extrabold text-brand-950 tracking-tight mb-1">${pkg.quotaLabel}</h3>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-gray-500">
+                                <span class="inline-flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    <span>${pkg.durationLabel}</span>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 font-semibold text-[11px]">
+                                    ~${formatRupiah(pricePerGB)}/GB
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Price Section -->
+                        <div class="mb-5">
+                            ${variant === 'catalog'
+                                ? '<p class="text-xs font-medium text-gray-500 mb-0.5">Harga KuotaFit</p>'
+                                : `<p class="text-xs font-medium text-gray-400 line-through mb-0.5">${formatRupiah(pkg.refPrice)}</p>`
+                            }
+                            <div class="flex items-baseline gap-2 mb-2.5">
+                                <span class="text-2xl font-extrabold text-brand-900">${formatRupiah(pkg.price)}</span>
+                                ${variant === 'catalog' ? `<span class="text-xs text-gray-400 line-through">${formatRupiah(pkg.refPrice)}</span>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${savings > 0
+                                    ? `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60">Hemat ${formatRupiah(savings)}</span>`
+                                    : '<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-gray-100 text-gray-600 text-xs font-semibold">Sesuai harga acuan</span>'
+                                }
+                                ${variant === 'catalog'
+                                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-gray-500"><span class="w-1.5 h-1.5 rounded-full ${isUnavailable ? 'bg-red-400' : 'bg-brand-500'}"></span>${isUnavailable ? 'Sementara kosong' : 'Cek via admin'}</span>`
+                                    : ''
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <button
+                        onclick="navigateTo('detail', '${pkg.id}')"
+                        class="w-full py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 ${
+                            isUnavailable
+                                ? 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                                : 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm group-hover:shadow-glow'
+                        }"
+                    >
+                        <span>${isUnavailable ? 'Lihat Alternatif' : 'Beli Sekarang'}</span>
+                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 6. PAGE VIEWS
+        // ==========================================
+
+        // --- VIEW 1: BERANDA (HOME - F1) ---
+        function renderHomeView() {
+            const promoPkg = getPackageById('pkg-5gb');
+            return `
+                <div class="fade-in">
+                    <!-- HERO SECTION -->
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12">
+                        <div class="bg-gradient-to-br from-brand-50 via-brand-100/70 to-purple-100/50 rounded-[2rem] p-6 sm:p-10 lg:p-14 border border-brand-200/70 shadow-soft relative overflow-hidden">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                                <!-- Left Column: Copy & CTAs -->
+                                <div class="lg:col-span-7 z-10">
+                                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-brand-700 text-xs font-extrabold tracking-wide uppercase border border-brand-200 shadow-2xs mb-5">
+                                        <svg class="w-3.5 h-3.5 text-brand-600" viewBox="0 0 24 24" fill="currentColor">
+                                            <rect x="4" y="14" width="3.2" height="6" rx="1"/>
+                                            <rect x="10.4" y="9" width="3.2" height="11" rx="1"/>
+                                            <rect x="16.8" y="4" width="3.2" height="16" rx="1"/>
+                                        </svg>
+                                        <span>MARKETPLACE KUOTA INDEPENDEN</span>
+                                    </div>
+
+                                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-brand-950 leading-[1.12] tracking-tight mb-5">
+                                        Internet Lancar,<br>
+                                        <span class="text-brand-700">Harga Lebih Hemat!</span>
+                                    </h1>
+
+                                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mb-8">
+                                        Temukan paket internet favoritmu dengan harga spesial. Lebih hemat untuk kuliah, bekerja, streaming, dan aktivitas sehari-hari.
+                                    </p>
+
+                                    <div class="flex flex-col sm:flex-row gap-3.5">
+                                        <button onclick="navigateTo('katalog')" class="px-6 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-glow flex items-center justify-center gap-2.5 transition-all active:scale-95">
+                                            <span>Cari Paket Internet</span>
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                        </button>
+                                        <button onclick="openWhatsAppModal()" class="px-6 py-4 rounded-2xl bg-white hover:bg-brand-50 text-brand-950 border border-brand-200 font-bold text-sm sm:text-base shadow-xs flex items-center justify-center gap-2.5 transition-all active:scale-95">
+                                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                            <span>Pesan via WhatsApp</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column: Custom SVG Smartphone Illustration matching Figma Page 4 -->
+                                <div class="lg:col-span-5 flex justify-center items-center relative">
+                                    <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+                                        <div class="absolute inset-2 rounded-full bg-brand-200/60 blur-xs"></div>
+
+                                        <svg class="w-full h-full relative z-10 drop-shadow-xl" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M45 55L49 65L59 69L49 73L45 83L41 73L31 69L41 65L45 55Z" fill="#6D28D9"/>
+                                            <path d="M238 195L241 203L249 206L241 209L238 217L235 209L227 206L235 203L238 195Z" fill="#10B981"/>
+
+                                            <g transform="rotate(-10 140 140)">
+                                                <rect x="82" y="26" width="116" height="228" rx="26" fill="#4C1D95"/>
+                                                <rect x="88" y="32" width="104" height="216" rx="21" fill="url(#phoneGrad)"/>
+                                                <path d="M122 32H158V38C158 41.3137 155.314 44 152 44H128C124.686 44 122 41.3137 122 38V32Z" fill="#4C1D95"/>
+                                                <path d="M108 122C125.673 106 154.327 106 172 122" stroke="white" stroke-width="7" stroke-linecap="round"/>
+                                                <path d="M119 136C130.598 125.5 149.402 125.5 161 136" stroke="white" stroke-width="7" stroke-linecap="round"/>
+                                                <path d="M130 150C135.523 145 144.477 145 150 150" stroke="white" stroke-width="7" stroke-linecap="round"/>
+                                                <circle cx="140" cy="164" r="5" fill="white"/>
+                                                <rect x="122" y="234" width="36" height="4" rx="2" fill="white" fill-opacity="0.65"/>
+                                            </g>
+
+                                            <g transform="translate(22, 132)">
+                                                <rect x="0" y="0" width="56" height="56" rx="16" fill="white"/>
+                                                <circle cx="28" cy="28" r="18" fill="#10B981"/>
+                                                <path d="M20.5 28.5L25.5 33.5L36 23" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </g>
+
+                                            <g transform="translate(202, 74)">
+                                                <rect x="0" y="0" width="58" height="58" rx="16" fill="#6D28D9"/>
+                                                <rect x="14" y="34" width="6" height="11" rx="2" fill="white"/>
+                                                <rect x="26" y="26" width="6" height="19" rx="2" fill="white"/>
+                                                <rect x="38" y="16" width="6" height="29" rx="2" fill="white"/>
+                                            </g>
+
+                                            <defs>
+                                                <linearGradient id="phoneGrad" x1="88" y1="32" x2="192" y2="248" gradientUnits="userSpaceOnUse">
+                                                    <stop stop-color="#DDD6FE"/>
+                                                    <stop offset="1" stop-color="#A78BFA"/>
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PROMO PILIHAN DARK PURPLE BANNER -->
+                            <div class="mt-8 sm:mt-10 bg-brand-900 rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-white flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-lg">
+                                <div>
+                                    <span class="inline-block text-[11px] font-extrabold tracking-widest uppercase text-brand-300 mb-1.5">PROMO PILIHAN</span>
+                                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white mb-1">
+                                        Mulai ${formatRupiah(promoPkg.price)} untuk ${promoPkg.quotaLabel}
+                                    </h2>
+                                    <p class="text-xs sm:text-sm text-brand-200">
+                                        ${promoPkg.durationLabel} &middot; Hemat ${formatRupiah(getSavings(promoPkg))} dari harga acuan &middot; <span class="underline decoration-brand-400">Harga ilustratif</span>
+                                    </p>
+                                </div>
+                                <button onclick="navigateTo('promo')" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm flex items-center justify-center gap-2 shrink-0 transition-all active:scale-95">
+                                    <span>Lihat Promo</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- KENAPA KUOTAFIT -->
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <div class="mb-8">
+                            <span class="text-xs font-extrabold tracking-wider uppercase text-brand-600 block mb-2">KENAPA KUOTAFIT</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-950">Kuota pas, pengeluaran terjaga</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-brand-100 shadow-card">
+                                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mb-5">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                </div>
+                                <h3 class="font-bold text-lg text-brand-950 mb-2">Harga Lebih Hemat</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed">Bandingkan harga acuan dan harga KuotaFit sebelum kamu beli.</p>
+                            </div>
+
+                            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-brand-100 shadow-card">
+                                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mb-5">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                </div>
+                                <h3 class="font-bold text-lg text-brand-950 mb-2">Pemesanan Praktis</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed">Pilih paket, lalu lanjutkan pemesanan lewat WhatsApp.</p>
+                            </div>
+
+                            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-brand-100 shadow-card">
+                                <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center mb-5">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                        <rect x="4" y="14" width="3" height="6" rx="1"/>
+                                        <rect x="10.5" y="9" width="3" height="11" rx="1"/>
+                                        <rect x="17" y="4" width="3" height="16" rx="1"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-bold text-lg text-brand-950 mb-2">Pilihan Paket untuk Kebutuhanmu</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed">Pilih kuota dan masa aktif yang pas untuk kuliah, kerja, atau hiburan.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3 LANGKAH MUDAH -->
+                    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                        <div class="bg-brand-50/90 rounded-[2rem] p-6 sm:p-10 border border-brand-100">
+                            <div class="mb-8">
+                                <span class="text-xs font-extrabold tracking-wider uppercase text-brand-600 block mb-2">3 LANGKAH MUDAH</span>
+                                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-950">Cara pesan di KuotaFit</h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-white rounded-2xl p-6 border border-brand-100/80 shadow-2xs flex items-start gap-4">
+                                    <span class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 font-extrabold text-sm flex items-center justify-center shrink-0">01</span>
+                                    <div>
+                                        <h3 class="font-bold text-base text-brand-950 mb-1.5">Temukan paketmu</h3>
+                                        <p class="text-sm text-gray-600 leading-relaxed">Cari berdasarkan operator, kuota, atau masa aktif.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-2xl p-6 border border-brand-100/80 shadow-2xs flex items-start gap-4">
+                                    <span class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 font-extrabold text-sm flex items-center justify-center shrink-0">02</span>
+                                    <div>
+                                        <h3 class="font-bold text-base text-brand-950 mb-1.5">Bandingkan harga</h3>
+                                        <p class="text-sm text-gray-600 leading-relaxed">Cek harga KuotaFit dan berapa rupiah yang bisa kamu hemat.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-2xl p-6 border border-brand-100/80 shadow-2xs flex items-start gap-4">
+                                    <span class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 font-extrabold text-sm flex items-center justify-center shrink-0">03</span>
+                                    <div>
+                                        <h3 class="font-bold text-base text-brand-950 mb-1.5">Lanjut via WhatsApp</h3>
+                                        <p class="text-sm text-gray-600 leading-relaxed">Konfirmasi paket, ketersediaan, dan cara pembayaran lewat chat.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BANTUAN / FAQ ACCORDION -->
+                    <section id="faq-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <div class="mb-8">
+                            <span class="text-xs font-extrabold tracking-wider uppercase text-brand-600 block mb-2">BANTUAN</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-950">Pertanyaan yang sering diajukan</h2>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            ${faqData.map((item, idx) => {
+                                const isOpen = state.openFaqIndex === idx;
+                                return `
+                                    <div class="bg-white rounded-2xl border ${isOpen ? 'border-brand-300 shadow-soft' : 'border-brand-100'} overflow-hidden transition-all">
+                                        <button onclick="toggleFaq(${idx})" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-brand-950 text-sm sm:text-base hover:bg-brand-50/40 transition-colors">
+                                            <span>${item.q}</span>
+                                            <span class="w-7 h-7 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-lg shrink-0">
+                                                ${isOpen ? '&minus;' : '+'}
+                                            </span>
+                                        </button>
+                                        ${isOpen ? `
+                                            <div class="px-6 pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-brand-50">
+                                                ${item.a}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function toggleFaq(idx) {
+            state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+            renderApp();
+        }
+
+        // --- VIEW 2: PROMO (F1) ---
+        function renderPromoView() {
+            const promoPackages = state.packages.filter(p => p.isPromo);
+            const startingPkg = promoPackages.reduce((min, p) => p.price < min.price ? p : min, promoPackages[0]);
+
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+                    <nav class="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-5">
+                        <button onclick="navigateTo('home')" class="hover:text-brand-700 transition-colors">Beranda</button>
+                        <span>&rsaquo;</span>
+                        <span class="text-brand-700">Promo</span>
+                    </nav>
+
+                    <div class="bg-gradient-to-r from-brand-50 via-brand-100/70 to-brand-50 rounded-3xl p-6 sm:p-10 border border-brand-200/70 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-brand-700 text-xs font-bold border border-brand-200 shadow-2xs mb-3">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                                PILIHAN HEMAT
+                            </span>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-950 tracking-tight mb-2">Promo Paket Internet Pilihan</h1>
+                            <p class="text-sm sm:text-base text-gray-600">Bandingkan harga acuan dan temukan paket yang lebih ramah di dompet.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-xs shrink-0 md:min-w-[210px]">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-500 mb-1">HARGA MULAI DARI</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-950">${formatRupiah(startingPkg.price)}</p>
+                            <p class="text-xs font-medium text-gray-500 mt-0.5">${startingPkg.quotaLabel} &middot; ${startingPkg.durationLabel}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h2 class="font-bold text-lg text-brand-950">Paket promo</h2>
+                        <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">${promoPackages.length} paket</span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-brand-50 border border-brand-100 text-xs text-brand-800 mb-6">
+                        <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Harga ilustratif. Harga dicoret adalah harga acuan.</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                        ${promoPackages.map(pkg => renderPackageCard(pkg, 'promo')).join('')}
+                    </div>
+
+                    <div class="text-center py-4">
+                        <p class="text-xs text-gray-500">Konfirmasi harga dan ketersediaan sebelum melanjutkan pembelian.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 3: KATALOG (F2) ---
+        function getFilteredPackages() {
+            return state.packages
+                .filter(pkg => {
+                    if (state.searchQuery.trim() !== '') {
+                        const q = state.searchQuery.toLowerCase();
+                        const matchText = `${pkg.operator} ${pkg.quotaLabel} ${pkg.durationLabel} ${pkg.description}`.toLowerCase();
+                        if (!matchText.includes(q)) return false;
+                    }
+                    if (state.filterOperator !== 'all' && pkg.operator !== state.filterOperator) return false;
+                    if (state.filterQuota === 'small' && pkg.quotaGB > 5) return false;
+                    if (state.filterQuota === 'medium' && (pkg.quotaGB <= 5 || pkg.quotaGB > 15)) return false;
+                    if (state.filterQuota === 'large' && pkg.quotaGB <= 15) return false;
+                    if (state.filterDuration !== 'all' && String(pkg.durationDays) !== state.filterDuration) return false;
+                    if (state.filterBudget !== 'all' && pkg.price > Number(state.filterBudget)) return false;
+                    return true;
+                })
+                .sort((a, b) => {
+                    if (state.sortBy === 'cheapest') return a.price - b.price;
+                    return b.popularity - a.popularity;
+                });
+        }
+
+        function renderKatalogView() {
+            const filtered = getFilteredPackages();
+            const activeFilterCount = [
+                state.filterOperator !== 'all',
+                state.filterQuota !== 'all',
+                state.filterDuration !== 'all',
+                state.filterBudget !== 'all'
+            ].filter(Boolean).length;
+            const hasActiveFilters = Boolean(state.searchQuery) || activeFilterCount > 0;
+
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+                    <nav class="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-5">
+                        <button onclick="navigateTo('home')" class="hover:text-brand-700 transition-colors">Beranda</button>
+                        <span>&rsaquo;</span>
+                        <span class="text-brand-700">Katalog</span>
+                    </nav>
+
+                    <div class="bg-gradient-to-r from-brand-50 via-brand-100/70 to-brand-50 rounded-3xl p-6 sm:p-10 border border-brand-200/70 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-brand-700 text-xs font-bold border border-brand-200 shadow-2xs mb-3">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                                SEMUA PAKET
+                            </span>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-950 tracking-tight mb-2">Katalog Paket Internet</h1>
+                            <p class="text-sm sm:text-base text-gray-600">Cari dan bandingkan paket berdasarkan operator, kuota, dan masa aktif.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-brand-200 shadow-xs shrink-0 md:min-w-[190px]">
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-500 mb-1">PILIHAN PAKET</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-brand-950">${state.packages.length} paket</p>
+                            <p class="text-xs font-medium text-gray-500 mt-0.5">Kuota 3&ndash;25 GB</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Filter Sidebar (Collapsible on Mobile) -->
+                        <aside class="lg:col-span-3 bg-white rounded-3xl p-5 border border-brand-100 shadow-soft lg:sticky lg:top-24">
+                            <div class="flex items-center justify-between">
+                                <button type="button" onclick="toggleMobileFilter()" class="lg:pointer-events-none flex items-center gap-2 text-sm font-extrabold text-brand-950 focus:outline-none">
+                                    <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                                    <span>Filter paket</span>
+                                    ${activeFilterCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-bold">${activeFilterCount}</span>` : ''}
+                                </button>
+                                <div class="flex items-center gap-2">
+                                    ${hasActiveFilters ? '<button onclick="resetFilters()" class="text-xs font-semibold text-brand-600 hover:text-brand-800">Reset</button>' : ''}
+                                    <button type="button" onclick="toggleMobileFilter()" class="lg:hidden px-2.5 py-1 rounded-xl bg-brand-50 text-brand-700 text-xs font-bold flex items-center gap-1">
+                                        <span>${state.mobileFilterOpen ? 'Tutup' : 'Buka'}</span>
+                                        <svg class="w-3.5 h-3.5 transition-transform ${state.mobileFilterOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="${state.mobileFilterOpen ? 'block' : 'hidden'} lg:block space-y-4 mt-4 pt-4 border-t border-brand-50 lg:border-0 lg:pt-0">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Operator</label>
+                                    <select onchange="updateFilter('filterOperator', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50/50 border border-brand-200 text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="all" ${state.filterOperator === 'all' ? 'selected' : ''}>Semua operator</option>
+                                        <option value="Operator A" ${state.filterOperator === 'Operator A' ? 'selected' : ''}>Operator A</option>
+                                        <option value="Operator B" ${state.filterOperator === 'Operator B' ? 'selected' : ''}>Operator B</option>
+                                        <option value="Operator C" ${state.filterOperator === 'Operator C' ? 'selected' : ''}>Operator C</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Anggaran maksimal</label>
+                                    <select onchange="updateFilter('filterBudget', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50/50 border border-brand-200 text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="all" ${state.filterBudget === 'all' ? 'selected' : ''}>Semua anggaran</option>
+                                        <option value="30000" ${state.filterBudget === '30000' ? 'selected' : ''}>&le; Rp30.000</option>
+                                        <option value="50000" ${state.filterBudget === '50000' ? 'selected' : ''}>&le; Rp50.000</option>
+                                        <option value="100000" ${state.filterBudget === '100000' ? 'selected' : ''}>&le; Rp100.000</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Kuota</label>
+                                    <select onchange="updateFilter('filterQuota', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50/50 border border-brand-200 text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="all" ${state.filterQuota === 'all' ? 'selected' : ''}>Semua kuota</option>
+                                        <option value="small" ${state.filterQuota === 'small' ? 'selected' : ''}>Hemat (&le; 5 GB)</option>
+                                        <option value="medium" ${state.filterQuota === 'medium' ? 'selected' : ''}>Menengah (6 &ndash; 15 GB)</option>
+                                        <option value="large" ${state.filterQuota === 'large' ? 'selected' : ''}>Besar (&gt; 15 GB)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Masa aktif</label>
+                                    <select onchange="updateFilter('filterDuration', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-50/50 border border-brand-200 text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                        <option value="all" ${state.filterDuration === 'all' ? 'selected' : ''}>Semua durasi</option>
+                                        <option value="7" ${state.filterDuration === '7' ? 'selected' : ''}>7 hari</option>
+                                        <option value="14" ${state.filterDuration === '14' ? 'selected' : ''}>14 hari</option>
+                                        <option value="30" ${state.filterDuration === '30' ? 'selected' : ''}>30 hari</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Main Catalog Grid -->
+                        <div class="lg:col-span-9">
+                            <div class="relative mb-5">
+                                <svg class="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                <input
+                                    id="catalog-search-input"
+                                    type="text"
+                                    value="${state.searchQuery}"
+                                    oninput="handleSearchInput(this.value)"
+                                    placeholder="Cari paket, misalnya 10 GB atau Operator A"
+                                    class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-brand-100 text-sm font-medium text-brand-950 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-2xs"
+                                />
+                                ${state.searchQuery ? `
+                                    <button onclick="updateFilter('searchQuery', '')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-700 text-xs font-bold px-2 py-1">
+                                        &times;
+                                    </button>
+                                ` : ''}
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                                <p class="font-bold text-base text-brand-950">${filtered.length} paket ditemukan</p>
+
+                                <div class="inline-flex items-center bg-white p-1 rounded-xl border border-brand-100 shadow-2xs">
+                                    <button onclick="updateFilter('sortBy', 'cheapest')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${state.sortBy === 'cheapest' ? 'bg-brand-600 text-white shadow-2xs' : 'text-gray-600 hover:text-brand-900'}">
+                                        Termurah
+                                    </button>
+                                    <button onclick="updateFilter('sortBy', 'popular')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${state.sortBy === 'popular' ? 'bg-brand-600 text-white shadow-2xs' : 'text-gray-600 hover:text-brand-900'}">
+                                        Populer
+                                    </button>
+                                </div>
+                            </div>
+
+                            ${filtered.length > 0 ? `
+                                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-6">
+                                    ${filtered.map(pkg => renderPackageCard(pkg, 'catalog')).join('')}
+                                </div>
+                            ` : `
+                                <div class="bg-white rounded-3xl p-10 border border-brand-100 text-center my-4 shadow-soft">
+                                    <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-brand-950 mb-1.5">Paket tidak ditemukan</h3>
+                                    <p class="text-sm text-gray-500 max-w-md mx-auto mb-5">Tidak ada paket yang cocok dengan filter atau kata kunci pencarianmu saat ini.</p>
+                                    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-700 transition-all">
+                                        Tampilkan Semua Paket
+                                    </button>
+                                </div>
+                            `}
+
+                            <div class="flex items-center gap-2.5 px-4 py-3.5 rounded-2xl bg-brand-50 border border-brand-100 text-xs text-brand-800">
+                                <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Harga ilustratif. Konfirmasi harga dan stok lewat WhatsApp.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleSearchInput(val) {
+            state.searchQuery = val;
+            renderApp();
+            const input = document.getElementById('catalog-search-input');
+            if (input) {
+                input.focus();
+                input.setSelectionRange(val.length, val.length);
+            }
+        }
+
+        function updateFilter(key, value) {
+            state[key] = value;
+            renderApp();
+        }
+
+        function resetFilters() {
+            state.searchQuery = '';
+            state.filterOperator = 'all';
+            state.filterQuota = 'all';
+            state.filterDuration = 'all';
+            state.filterBudget = 'all';
+            renderApp();
+        }
+
+        function toggleMobileFilter() {
+            state.mobileFilterOpen = !state.mobileFilterOpen;
+            renderApp();
+        }
+
+        // --- VIEW 4: DETAIL PAKET (STEP 1 - F3) ---
+        function renderDetailView() {
+            const pkg = getPackageById(state.selectedPackageId);
+            const savings = getSavings(pkg);
+            const pricePerGB = Math.round(pkg.price / pkg.quotaGB);
+            const isUnavailable = !pkg.available;
+
+            return `
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+                    <button onclick="navigateTo('katalog')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900 mb-4 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Kembali ke Katalog</span>
+                    </button>
+
+                    ${renderStepper(1)}
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Left Details Column -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-100 shadow-soft">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-50 text-brand-800 text-xs font-bold mb-4">
+                                    <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+                                    </svg>
+                                    <span>${pkg.operator}</span>
+                                </div>
+
+                                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-950 tracking-tight mb-4">
+                                    Paket Internet ${pkg.quotaLabel}
+                                </h1>
+
+                                <div class="flex flex-wrap gap-3 mb-5">
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-50/80 text-brand-900 text-xs font-bold border border-brand-100">
+                                        <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                                        Kuota ${pkg.quotaLabel}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-50/80 text-brand-900 text-xs font-bold border border-brand-100">
+                                        <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        ${pkg.durationLabel}
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200/60">
+                                        ~${formatRupiah(pricePerGB)} / GB
+                                    </span>
+                                </div>
+
+                                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                                    ${pkg.description}
+                                </p>
+                            </div>
+
+                            <!-- Rincian Kesetaraan & Transparansi Harga Acuan -->
+                            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-100 shadow-soft">
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <h2 class="font-bold text-lg text-brand-950">Rincian Kesetaraan &amp; Acuan</h2>
+                                    <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold">Audit Transparan</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                    <div class="p-3.5 rounded-2xl bg-brand-50/50 border border-brand-100">
+                                        <p class="text-gray-500 mb-0.5">Jenis Kuota</p>
+                                        <p class="font-bold text-brand-950">Kuota Utama 24 Jam (Semua Jaringan)</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-brand-50/50 border border-brand-100">
+                                        <p class="text-gray-500 mb-0.5">Syarat Promo Acuan</p>
+                                        <p class="font-bold text-brand-950">Umum (Tanpa Syarat Pengguna Baru)</p>
+                                    </div>
+                                    <div class="p-3.5 rounded-2xl bg-brand-50/50 border border-brand-100 sm:col-span-2">
+                                        <p class="text-gray-500 mb-0.5">Sumber Harga Pembanding</p>
+                                        <p class="font-bold text-brand-950">${pkg.refSource || 'Aplikasi Operator Resmi'} &middot; Diverifikasi Admin</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Syarat Paket -->
+                            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-100 shadow-soft">
+                                <h2 class="font-bold text-lg text-brand-950 mb-4">Syarat paket</h2>
+                                <ul class="space-y-3 text-sm text-gray-700">
+                                    <li class="flex items-start gap-3">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&check;</span>
+                                        <span>Nomor tujuan harus aktif dan sesuai dengan operator paket.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&check;</span>
+                                        <span>Masa aktif mengikuti ketentuan operator setelah paket diaktifkan.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&check;</span>
+                                        <span>Admin memeriksa detail pesanan sebelum pemrosesan.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Info Proses Admin -->
+                            <div class="bg-brand-50/90 rounded-3xl p-6 border border-brand-100">
+                                <h3 class="font-bold text-base text-brand-950 mb-1.5">Kapan paket saya diproses?</h3>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Admin memeriksa detail pesanan dan menghubungimu lewat WhatsApp sebelum pembayaran atau aktivasi.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Right Price & CTA Card -->
+                        <div class="lg:col-span-5 lg:sticky lg:top-24">
+                            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-200 shadow-card">
+                                ${pkg.priceUpdated ? `
+                                    <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        <span>Harga baru saja diperbarui admin sesuai pemasok.</span>
+                                    </div>
+                                ` : ''}
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-brand-500 mb-1.5">HARGA KUOTAFIT</p>
+                                <div class="text-4xl font-extrabold text-brand-950 tracking-tight mb-2">${formatRupiah(pkg.price)}</div>
+                                <div class="flex flex-wrap items-center gap-2.5 mb-6 pb-6 border-b border-brand-100">
+                                    <span class="text-sm text-gray-400 line-through">Harga acuan ${formatRupiah(pkg.refPrice)}</span>
+                                    ${savings > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60">Hemat ${formatRupiah(savings)}</span>` : ''}
+                                </div>
+
+                                ${isUnavailable ? `
+                                    <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs leading-relaxed mb-5">
+                                        <strong class="block mb-1">Stok sementara kosong di pemasok</strong>
+                                        Kamu tetap bisa menanyakan alternatif paket setara melalui WhatsApp Admin tanpa perubahan sepihak.
+                                    </div>
+                                ` : ''}
+
+                                <div class="space-y-3 mb-5">
+                                    <button
+                                        onclick="${isUnavailable ? `openWhatsAppModal({ type: 'package', packageId: '${pkg.id}' })` : `navigateTo('checkout', '${pkg.id}')`}"
+                                        class="w-full py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-glow flex items-center justify-center gap-2 transition-all active:scale-95"
+                                    >
+                                        <span>${isUnavailable ? 'Minta Alternatif via Admin' : 'Pesan Sekarang'}</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                    </button>
+
+                                    <button
+                                        onclick="openWhatsAppModal({ type: 'package', packageId: '${pkg.id}' })"
+                                        class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-brand-50 text-brand-950 border border-brand-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all active:scale-95"
+                                    >
+                                        <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                        <span>Tanya via WhatsApp</span>
+                                    </button>
+                                </div>
+
+                                <p class="text-xs text-gray-500 text-center leading-relaxed">
+                                    Harga ilustratif. Admin mengonfirmasi harga dan ketersediaan sebelum pembayaran.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 5: CHECKOUT SIMULASI (STEP 2 - F4) ---
+        function renderCheckoutView() {
+            const pkg = getPackageById(state.selectedPackageId);
+            const errs = state.formErrors;
+
+            return `
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+                    <button onclick="navigateTo('detail', '${pkg.id}')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900 mb-4 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Kembali ke Detail</span>
+                    </button>
+
+                    ${renderStepper(2)}
+
+                    <div class="mb-6">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600 block mb-1">SIMULASI PEMESANAN</span>
+                        <h1 class="font-display font-extrabold text-3xl text-brand-950 tracking-tight mb-1">Checkout</h1>
+                        <p class="text-sm text-gray-600">Pilih persona simulasi atau cek nomor contoh sebelum melanjutkan pesanan.</p>
+                    </div>
+
+                    <form onsubmit="handleCheckoutSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Left Form Card -->
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-brand-100 shadow-soft space-y-5">
+                            <div>
+                                <h2 class="font-bold text-lg text-brand-950">Data pemesan (Simulasi)</h2>
+                                <p class="text-xs text-gray-500">Data contoh untuk simulasi. Jangan isi data pribadi sungguhan.</p>
+                            </div>
+
+                            <!-- Persona Quick Selector -->
+                            <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200/70">
+                                <label class="block text-xs font-bold text-brand-900 mb-2">Pilih Persona Uji (dari Laporan &amp; Figma):</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    ${demoPersonas.map(persona => {
+                                        const isSelected = state.selectedPersonaId === persona.id;
+                                        return `
+                                            <button type="button" onclick="applyDemoPersona('${persona.id}')" class="text-left p-2.5 rounded-xl border text-xs transition-all ${
+                                                isSelected
+                                                    ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
+                                                    : 'bg-white text-brand-950 border-brand-200 hover:bg-brand-50'
+                                            }">
+                                                <div class="font-bold truncate">${persona.label}</div>
+                                                <div class="${isSelected ? 'text-brand-100' : 'text-gray-500'} text-[11px] truncate">${persona.role}</div>
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-brand-50 border border-brand-200/70 text-xs text-brand-900">
+                                <svg class="w-4 h-4 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                <span>Gunakan format nomor tersamarkan seperti <strong>08XX-1234-5678</strong> untuk pengujian alur.</span>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-brand-950 mb-1.5">Nama pelanggan (Contoh)</label>
+                                <input
+                                    type="text"
+                                    value="${state.checkoutForm.name}"
+                                    oninput="updateCheckoutField('name', this.value)"
+                                    placeholder="Nadia Putri"
+                                    class="w-full px-4 py-3 rounded-xl border ${errs.name ? 'border-red-400 bg-red-50/40' : 'border-brand-200 bg-white'} text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                                />
+                                ${errs.name ? `<p class="text-xs font-semibold text-red-600 mt-1">${errs.name}</p>` : ''}
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-950 mb-1.5">Nomor WhatsApp (Contoh)</label>
+                                    <input
+                                        type="text"
+                                        value="${state.checkoutForm.waNumber}"
+                                        oninput="updateCheckoutField('waNumber', this.value)"
+                                        placeholder="08XX-1234-5678"
+                                        class="w-full px-4 py-3 rounded-xl border ${errs.waNumber ? 'border-red-400 bg-red-50/40' : 'border-brand-200 bg-white'} text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                                    />
+                                    <p class="text-[11px] text-gray-500 mt-1">Untuk konfirmasi dari admin.</p>
+                                    ${errs.waNumber ? `<p class="text-xs font-semibold text-red-600 mt-1">${errs.waNumber}</p>` : ''}
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-brand-950 mb-1.5">Nomor tujuan (Contoh)</label>
+                                    <input
+                                        type="text"
+                                        value="${state.checkoutForm.targetNumber}"
+                                        oninput="updateCheckoutField('targetNumber', this.value)"
+                                        placeholder="08XX-9876-5432"
+                                        class="w-full px-4 py-3 rounded-xl border ${errs.targetNumber ? 'border-red-400 bg-red-50/40' : 'border-brand-200 bg-white'} text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                                    />
+                                    <p class="text-[11px] text-gray-500 mt-1">Nomor contoh penerima kuota.</p>
+                                    ${errs.targetNumber ? `<p class="text-xs font-semibold text-red-600 mt-1">${errs.targetNumber}</p>` : ''}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-brand-950 mb-1.5">Paket terpilih</label>
+                                <div class="w-full px-4 py-3 rounded-xl bg-brand-50/70 border border-brand-200 text-sm font-bold text-brand-900">
+                                    ${pkg.quotaLabel} &middot; ${pkg.durationLabel} &middot; ${pkg.operator}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-brand-950 mb-1.5">Catatan (opsional)</label>
+                                <input
+                                    type="text"
+                                    value="${state.checkoutForm.notes}"
+                                    oninput="updateCheckoutField('notes', this.value)"
+                                    placeholder="Tulis catatan untuk admin"
+                                    class="w-full px-4 py-3 rounded-xl border border-brand-200 bg-white text-sm font-medium text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Right Order Summary Card -->
+                        <div class="lg:col-span-5 lg:sticky lg:top-24">
+                            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-200 shadow-card">
+                                <h2 class="font-bold text-lg text-brand-950 mb-5">Ringkasan pesanan</h2>
+
+                                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-brand-50/80 border border-brand-100 mb-5">
+                                    <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-sm text-brand-950">Paket Internet ${pkg.quotaLabel}</p>
+                                        <p class="text-xs text-gray-500">${pkg.operator} &middot; ${pkg.durationLabel}</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between py-4 border-t border-b border-brand-100 mb-6">
+                                    <span class="text-sm font-medium text-gray-600">Total ilustratif</span>
+                                    <span class="text-2xl font-extrabold text-brand-950">${formatRupiah(pkg.price)}</span>
+                                </div>
+
+                                <div class="space-y-3 mb-5">
+                                    <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-glow flex items-center justify-center gap-2 transition-all active:scale-95">
+                                        <span>Lanjutkan Pesanan</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                    </button>
+
+                                    <button type="button" onclick="openWhatsAppModal()" class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-brand-50 text-brand-950 border border-brand-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-all active:scale-95">
+                                        <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                        <span>Pesan via WhatsApp</span>
+                                    </button>
+                                </div>
+
+                                <p class="text-xs text-gray-500 text-center leading-relaxed">
+                                    Belum ada pembayaran. Admin akan meninjau pesanan terlebih dahulu.
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function applyDemoPersona(personaId) {
+            const persona = demoPersonas.find(p => p.id === personaId);
+            if (!persona) return;
+            state.selectedPersonaId = persona.id;
+            state.checkoutForm.name = persona.name;
+            state.checkoutForm.waNumber = persona.waNumber;
+            state.checkoutForm.targetNumber = persona.targetNumber;
+            state.formErrors = {};
+            renderApp();
+            showToast(`Persona "${persona.label}" diterapkan ke form simulasi.`, 'info');
+        }
+
+        function updateCheckoutField(field, value) {
+            state.checkoutForm[field] = value;
+            if (state.formErrors[field]) {
+                delete state.formErrors[field];
+            }
+        }
+
+        function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            const errors = {};
+            const name = state.checkoutForm.name.trim();
+            const wa = state.checkoutForm.waNumber.trim();
+            const target = state.checkoutForm.targetNumber.trim();
+
+            if (!name) errors.name = 'Nama pelanggan contoh wajib diisi.';
+            if (!wa || !wa.startsWith('08') || wa.length < 8) {
+                errors.waNumber = 'Format nomor contoh tidak valid (gunakan awalan 08XX-...).';
+            }
+            if (!target || !target.startsWith('08') || target.length < 8) {
+                errors.targetNumber = 'Nomor tujuan contoh tidak valid (gunakan awalan 08XX-...).';
+            }
+
+            if (Object.keys(errors).length > 0) {
+                state.formErrors = errors;
+                renderApp();
+                showToast('Periksa kembali input yang ditandai merah.', 'warning');
+                return;
+            }
+
+            const pkg = getPackageById(state.selectedPackageId);
+            const nextIndex = state.orders.length + 1;
+            const newOrderId = `KF-DEMO-${String(nextIndex).padStart(4, '0')}`;
+
+            const newOrder = {
+                id: newOrderId,
+                packageId: pkg.id,
+                packageName: `Paket Internet ${pkg.quotaLabel}`,
+                operator: pkg.operator,
+                durationLabel: pkg.durationLabel,
+                price: pkg.price,
+                customerName: name,
+                waNumber: wa,
+                targetNumber: target,
+                notes: state.checkoutForm.notes.trim(),
+                status: 'Menunggu Konfirmasi',
+                createdAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB'
+            };
+
+            state.orders.unshift(newOrder);
+            state.activeOrderId = newOrderId;
+            state.trackQuery = newOrderId;
+            state.formErrors = {};
+            saveStateToStorage();
+            showToast(`Pesanan ${newOrderId} berhasil dicatat!`, 'success');
+            navigateTo('confirmation');
+        }
+
+        // --- VIEW 6: KONFIRMASI (STEP 3 - F5) ---
+        function renderConfirmationView() {
+            const order = state.orders.find(o => o.id === state.activeOrderId) || state.orders[0];
+
+            return `
+                <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+                    ${renderStepper(3)}
+
+                    <div class="bg-white rounded-[2rem] p-6 sm:p-10 border border-brand-100 shadow-soft text-center">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
+                            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-950 mb-2">Pesanan berhasil dicatat</h1>
+                        <p class="text-sm text-gray-600 mb-4">Pesanan contohmu menunggu pemeriksaan admin.</p>
+
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                            <span>${order.status}</span>
+                        </div>
+
+                        <div class="bg-brand-50/80 border border-brand-200/80 rounded-2xl p-4 max-w-sm mx-auto mb-8">
+                            <p class="text-[11px] font-extrabold uppercase tracking-widest text-brand-500 mb-1">ID PESANAN DEMO</p>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-brand-950 tracking-wide">${order.id}</p>
+                        </div>
+
+                        <div class="text-left border-t border-brand-100 pt-6 mb-6">
+                            <h2 class="font-bold text-base text-brand-950 mb-4">Ringkasan pesanan</h2>
+                            <div class="bg-brand-50/40 rounded-2xl p-4 sm:p-5 border border-brand-100 space-y-3 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-bold text-brand-950">${order.packageName}</p>
+                                        <p class="text-xs text-gray-500">${order.operator} &middot; ${order.durationLabel}</p>
+                                    </div>
+                                    <span class="font-extrabold text-brand-900">${formatRupiah(order.price)}</span>
+                                </div>
+                                <div class="pt-3 border-t border-brand-100 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600">
+                                    <div><span class="text-gray-400">Pemesan:</span> <strong class="text-brand-950">${order.customerName}</strong></div>
+                                    <div><span class="text-gray-400">Nomor tujuan:</span> <strong class="text-brand-950">${order.targetNumber}</strong></div>
+                                </div>
+                                <div class="pt-3 border-t border-brand-100 flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-gray-500">Total ilustratif</span>
+                                    <span class="text-lg font-extrabold text-brand-950">${formatRupiah(order.price)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-left bg-brand-50/70 rounded-2xl p-5 border border-brand-100 mb-6">
+                            <h3 class="font-bold text-sm text-brand-950 mb-1.5">Apa selanjutnya?</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                Admin akan memeriksa nomor tujuan, harga, dan ketersediaan paket, lalu menghubungimu melalui WhatsApp.
+                            </p>
+                        </div>
+
+                        <p class="text-xs text-gray-500 mb-6">
+                            Belum dibayar dan belum diproses. Simpan ID pesanan untuk meminta bantuan.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <button onclick="openWhatsAppModal({ type: 'order', orderId: '${order.id}' })" class="w-full py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-glow flex items-center justify-center gap-2 transition-all active:scale-95">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                                <span>Bantuan via WhatsApp</span>
+                            </button>
+
+                            <button onclick="navigateTo('home')" class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-brand-50 text-brand-950 border border-brand-200 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                                <span>Kembali ke Beranda</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-brand-100 flex flex-wrap items-center justify-center gap-4">
+                            <button onclick="state.trackQuery='${order.id}'; navigateTo('lacak')" class="text-xs font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-4">
+                                Lacak Progres Pesanan Ini &rarr;
+                            </button>
+                            <span class="text-gray-300">|</span>
+                            <button onclick="navigateTo('admin')" class="text-xs font-semibold text-brand-600 hover:text-brand-800 underline underline-offset-4">
+                                Kelola di Panel Admin (F6) &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 6.5: LACAK STATUS PESANAN ---
+        function renderLacakView() {
+            const query = (state.trackQuery || '').trim().toUpperCase();
+            const foundOrder = state.orders.find(o => o.id.toUpperCase() === query);
+
+            const flowSteps = [
+                { key: 'Menunggu Konfirmasi', label: 'Dicatat', desc: 'Menunggu pemeriksaan admin' },
+                { key: 'Dikonfirmasi Admin (Demo)', label: 'Dikonfirmasi', desc: 'Harga & stok sesuai' },
+                { key: 'Diproses (Simulasi)', label: 'Diproses', desc: 'Pengisian paket ke nomor' },
+                { key: 'Selesai', label: 'Selesai', desc: 'Paket aktif & bukti dikirim' }
+            ];
+
+            let currentStepIdx = 0;
+            if (foundOrder) {
+                const idx = flowSteps.findIndex(s => s.key === foundOrder.status);
+                currentStepIdx = idx >= 0 ? idx : -1;
+            }
+
+            let statusBadgeClass = 'bg-amber-50 text-amber-800 border-amber-200';
+            if (foundOrder) {
+                if (foundOrder.status === 'Selesai') {
+                    statusBadgeClass = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+                } else if (foundOrder.status === 'Dibatalkan') {
+                    statusBadgeClass = 'bg-red-50 text-red-800 border-red-200';
+                }
+            }
+
+            return `
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+                    <nav class="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-5">
+                        <button onclick="navigateTo('home')" class="hover:text-brand-700 transition-colors">Beranda</button>
+                        <span>&rsaquo;</span>
+                        <span class="text-brand-700">Lacak Pesanan</span>
+                    </nav>
+
+                    <div class="bg-gradient-to-r from-brand-50 via-brand-100/70 to-brand-50 rounded-3xl p-6 sm:p-10 border border-brand-200/70 mb-8">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-brand-700 text-xs font-bold border border-brand-200 shadow-2xs mb-3">
+                            STATUS REAL-TIME MVP
+                        </span>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-950 tracking-tight mb-2">Lacak Status Pesanan</h1>
+                        <p class="text-sm sm:text-base text-gray-600 mb-6">Masukkan ID pesanan demo untuk memantau progres pemeriksaan dan pemrosesan oleh admin.</p>
+
+                        <form onsubmit="handleTrackSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                            <input
+                                id="track-order-input"
+                                type="text"
+                                value="${state.trackQuery}"
+                                oninput="state.trackQuery = this.value"
+                                placeholder="Masukkan ID, misal KF-DEMO-0001"
+                                class="flex-1 px-4 py-3.5 rounded-2xl bg-white border border-brand-200 text-sm font-bold text-brand-950 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-2xs"
+                            />
+                            <button type="submit" class="px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-glow transition-all active:scale-95">
+                                Cek Status
+                            </button>
+                        </form>
+
+                        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+                            <span class="text-gray-500 font-medium">ID Tersedia:</span>
+                            ${state.orders.slice(0, 5).map(o => {
+                                const activeChip = query === o.id.toUpperCase();
+                                return `
+                                    <button type="button" onclick="selectTrackOrder('${o.id}')" class="px-2.5 py-1 rounded-lg border font-bold transition-all ${
+                                        activeChip
+                                            ? 'bg-brand-600 text-white border-brand-600'
+                                            : 'bg-white text-brand-700 border-brand-200 hover:bg-brand-50'
+                                    }">
+                                        ${o.id}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    ${foundOrder ? `
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-100 shadow-card">
+                            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-brand-100 mb-6">
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-brand-500 mb-1">ID PESANAN</p>
+                                    <h2 class="font-display font-extrabold text-2xl text-brand-950">${foundOrder.id}</h2>
+                                    <p class="text-xs text-gray-500 mt-0.5">Dibuat: ${foundOrder.createdAt}</p>
+                                </div>
+                                <span class="px-4 py-1.5 rounded-full text-xs font-bold border ${statusBadgeClass}">
+                                    ${foundOrder.status}
+                                </span>
+                            </div>
+
+                            ${foundOrder.status === 'Dibatalkan' ? `
+                                <div class="p-5 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm mb-6">
+                                    <p class="font-bold mb-1">Pesanan Dibatalkan</p>
+                                    <p class="text-xs leading-relaxed">Pesanan demo ini dibatalkan oleh admin (misalnya stok kosong atau nomor tidak sesuai). Kamu bisa membuat pesanan baru atau hubungi admin via WhatsApp.</p>
+                                </div>
+                            ` : `
+                                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+                                    ${flowSteps.map((step, idx) => {
+                                        const isCompleted = idx < currentStepIdx || (idx === currentStepIdx && foundOrder.status === 'Selesai');
+                                        const isCurrent = idx === currentStepIdx && foundOrder.status !== 'Selesai';
+                                        let cardStyle = 'bg-gray-50/60 border-gray-100 opacity-60';
+                                        let dotStyle = 'bg-gray-200 text-gray-500';
+                                        let titleStyle = 'text-gray-500';
+
+                                        if (isCompleted) {
+                                            cardStyle = 'bg-emerald-50/70 border-emerald-200';
+                                            dotStyle = 'bg-emerald-500 text-white';
+                                            titleStyle = 'text-emerald-900';
+                                        } else if (isCurrent) {
+                                            cardStyle = 'bg-brand-50 border-brand-400 ring-2 ring-brand-100';
+                                            dotStyle = 'bg-brand-600 text-white';
+                                            titleStyle = 'text-brand-950';
+                                        }
+
+                                        return `
+                                            <div class="p-4 rounded-2xl border transition-all ${cardStyle}">
+                                                <div class="flex items-center gap-2 mb-2">
+                                                    <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${dotStyle}">
+                                                        ${isCompleted ? '&check;' : idx + 1}
+                                                    </span>
+                                                    <span class="text-xs font-extrabold ${titleStyle}">${step.label}</span>
+                                                </div>
+                                                <p class="text-[11px] text-gray-600 leading-snug">${step.desc}</p>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            `}
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-brand-50/50 border border-brand-100 text-xs mb-6">
+                                <div>
+                                    <p class="text-gray-500 mb-0.5">Paket Internet</p>
+                                    <p class="font-bold text-brand-950 text-sm">${foundOrder.packageName} (${foundOrder.operator})</p>
+                                    <p class="text-gray-500">${foundOrder.durationLabel}</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 mb-0.5">Total Ilustratif</p>
+                                    <p class="font-extrabold text-brand-900 text-base">${formatRupiah(foundOrder.price)}</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 mb-0.5">Pemesan</p>
+                                    <p class="font-bold text-brand-950">${foundOrder.customerName}</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 mb-0.5">Nomor Tujuan</p>
+                                    <p class="font-bold text-brand-950">${foundOrder.targetNumber}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button onclick="openWhatsAppModal({ type: 'order', orderId: '${foundOrder.id}' })" class="flex-1 py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-glow transition-all active:scale-95">
+                                    Tanya Admin via WhatsApp
+                                </button>
+                                <button onclick="navigateTo('admin')" class="flex-1 py-3.5 px-5 rounded-2xl bg-white hover:bg-brand-50 text-brand-800 border border-brand-200 font-bold text-sm transition-all active:scale-95">
+                                    Ubah Status di Admin Demo &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="bg-white rounded-3xl p-10 border border-brand-100 text-center shadow-soft">
+                            <h3 class="font-bold text-lg text-brand-950 mb-1.5">ID Pesanan Tidak Ditemukan</h3>
+                            <p class="text-sm text-gray-500 max-w-md mx-auto mb-5">Pastikan ID pesanan demo sesuai (contoh: <strong>KF-DEMO-0001</strong>) atau klik salah satu chip ID yang tersedia di atas.</p>
+                            <button onclick="selectTrackOrder('${state.orders[0].id}')" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition-all">
+                                Lihat Pesanan Terbaru
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function handleTrackSubmit(e) {
+            e.preventDefault();
+            renderApp();
+        }
+
+        function selectTrackOrder(orderId) {
+            state.trackQuery = orderId;
+            renderApp();
+        }
+
+        // --- VIEW 7: ADMIN SIMULASI (F6) ---
+        function renderAdminView() {
+            const totalOrders = state.orders.length;
+            const pendingOrders = state.orders.filter(o => o.status === 'Menunggu Konfirmasi').length;
+            const completedOrders = state.orders.filter(o => o.status === 'Selesai').length;
+
+            return `
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+                    <div class="bg-brand-950 text-white rounded-3xl p-6 sm:p-8 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="inline-block px-3 py-1 rounded-full bg-brand-600 text-xs font-bold uppercase tracking-wider">FITUR F6 &middot; SIMULASI OPERASIONAL MVP</span>
+                                <button onclick="resetDemoData()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-brand-200 hover:text-white text-xs font-bold transition-colors border border-white/15">
+                                    &#8634; Reset Data Demo
+                                </button>
+                            </div>
+                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight mb-1">Panel Admin KuotaFit (Semi-Manual)</h1>
+                            <p class="text-sm text-brand-200">Kelola antrean pesanan, ubah status pemenuhan, serta simulasi stok &amp; perubahan harga secara real-time.</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 shrink-0">
+                            <div class="bg-white/10 rounded-2xl p-3.5 text-center">
+                                <p class="text-2xl font-extrabold">${totalOrders}</p>
+                                <p class="text-[11px] text-brand-200">Total Demo</p>
+                            </div>
+                            <div class="bg-amber-500/20 border border-amber-400/30 rounded-2xl p-3.5 text-center">
+                                <p class="text-2xl font-extrabold text-amber-300">${pendingOrders}</p>
+                                <p class="text-[11px] text-amber-200">Menunggu</p>
+                            </div>
+                            <div class="bg-emerald-500/20 border border-emerald-400/30 rounded-2xl p-3.5 text-center">
+                                <p class="text-2xl font-extrabold text-emerald-300">${completedOrders}</p>
+                                <p class="text-[11px] text-emerald-200">Selesai</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Antrean Pesanan -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <h2 class="font-bold text-lg text-brand-950">Antrean Pesanan Demo</h2>
+                            ${state.orders.map(order => `
+                                <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-soft">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-50 mb-3">
+                                        <div>
+                                            <span class="font-extrabold text-sm text-brand-950">${order.id}</span>
+                                            <span class="text-xs text-gray-400 ml-2">&middot; ${order.createdAt}</span>
+                                        </div>
+                                        <select onchange="updateOrderStatus('${order.id}', this.value)" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-brand-200 bg-brand-50 text-brand-900 focus:outline-none">
+                                            <option value="Menunggu Konfirmasi" ${order.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+                                            <option value="Dikonfirmasi Admin (Demo)" ${order.status === 'Dikonfirmasi Admin (Demo)' ? 'selected' : ''}>Dikonfirmasi Admin (Demo)</option>
+                                            <option value="Diproses (Simulasi)" ${order.status === 'Diproses (Simulasi)' ? 'selected' : ''}>Diproses (Simulasi)</option>
+                                            <option value="Selesai" ${order.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                                            <option value="Dibatalkan" ${order.status === 'Dibatalkan' ? 'selected' : ''}>Dibatalkan</option>
+                                        </select>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-600 mb-3">
+                                        <div>Paket: <strong class="text-brand-950">${order.packageName} (${order.operator})</strong></div>
+                                        <div>Nominal Ilustratif: <strong class="text-brand-900">${formatRupiah(order.price)}</strong></div>
+                                        <div>Pemesan: <strong class="text-brand-950">${order.customerName}</strong></div>
+                                        <div>Nomor Contoh: <strong class="text-brand-950">${order.targetNumber}</strong></div>
+                                    </div>
+                                    <div class="flex flex-wrap justify-end gap-2">
+                                        <button onclick="state.trackQuery='${order.id}'; navigateTo('lacak')" class="px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition-colors">
+                                            Lihat Lacak Status
+                                        </button>
+                                        <button onclick="openWhatsAppModal({ type: 'order', orderId: '${order.id}' })" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition-colors">
+                                            Pratinjau Pesan WA
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Kontrol Stok & Harga Katalog -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <h2 class="font-bold text-lg text-brand-950">Kontrol Stok &amp; Harga (Simulasi)</h2>
+                            <div class="bg-white rounded-2xl p-5 border border-brand-100 shadow-soft space-y-3">
+                                <p class="text-xs text-gray-500 mb-2">Uji skenario <em>stok habis</em> atau <em>harga pemasok berubah</em> di halaman Katalog &amp; Detail.</p>
+                                ${state.packages.map(pkg => `
+                                    <div class="py-3 border-b border-brand-50 last:border-0">
+                                        <div class="flex items-center justify-between gap-2 mb-2">
+                                            <div>
+                                                <p class="text-sm font-bold text-brand-950">${pkg.quotaLabel} <span class="text-xs font-medium text-gray-500">(${pkg.operator})</span></p>
+                                                <p class="text-xs text-brand-700 font-semibold">
+                                                    ${formatRupiah(pkg.price)} &middot; ${pkg.durationLabel}
+                                                    ${pkg.priceUpdated ? '<span class="ml-1 text-amber-600">(Diubah)</span>' : ''}
+                                                </p>
+                                            </div>
+                                            <button onclick="togglePackageStock('${pkg.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                                                pkg.available
+                                                    ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                                                    : 'bg-red-100 text-red-700 hover:bg-red-200'
+                                            }">
+                                                ${pkg.available ? 'Stok Tersedia' : 'Stok Habis'}
+                                            </button>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-[11px] text-gray-400 font-medium">Ubah harga:</span>
+                                            <button onclick="adjustPackagePrice('${pkg.id}', -1000)" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-800 text-[11px] font-bold transition-colors">-Rp1rb</button>
+                                            <button onclick="adjustPackagePrice('${pkg.id}', 1000)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold transition-colors">+Rp1rb</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = newStatus;
+                saveStateToStorage();
+                renderApp();
+                showToast(`Status ${orderId} diperbarui menjadi "${newStatus}".`, 'success');
+            }
+        }
+
+        function togglePackageStock(pkgId) {
+            const pkg = state.packages.find(p => p.id === pkgId);
+            if (pkg) {
+                pkg.available = !pkg.available;
+                saveStateToStorage();
+                renderApp();
+                showToast(`Stok ${pkg.quotaLabel} (${pkg.operator}) diubah menjadi ${pkg.available ? 'Tersedia' : 'Habis'}.`, pkg.available ? 'success' : 'warning');
+            }
+        }
+
+        function adjustPackagePrice(pkgId, delta) {
+            const pkg = state.packages.find(p => p.id === pkgId);
+            if (pkg) {
+                const nextPrice = Math.max(5000, pkg.price + delta);
+                pkg.price = nextPrice;
+                pkg.priceUpdated = true;
+                saveStateToStorage();
+                renderApp();
+                showToast(`Harga ${pkg.quotaLabel} (${pkg.operator}) diperbarui menjadi ${formatRupiah(nextPrice)}.`, 'warning');
+            }
+        }
+
+        // ==========================================
+        // 7. MAIN RENDER LOOP
+        // ==========================================
+        function renderApp() {
+            const container = document.getElementById('app-content');
+            switch (state.currentView) {
+                case 'home':
+                    container.innerHTML = renderHomeView();
+                    break;
+                case 'promo':
+                    container.innerHTML = renderPromoView();
+                    break;
+                case 'katalog':
+                    container.innerHTML = renderKatalogView();
+                    break;
+                case 'lacak':
+                    container.innerHTML = renderLacakView();
+                    break;
+                case 'detail':
+                    container.innerHTML = renderDetailView();
+                    break;
+                case 'checkout':
+                    container.innerHTML = renderCheckoutView();
+                    break;
+                case 'confirmation':
+                    container.innerHTML = renderConfirmationView();
+                    break;
+                case 'admin':
+                    container.innerHTML = renderAdminView();
+                    break;
+                default:
+                    container.innerHTML = renderHomeView();
+            }
+            updateNavbarActive();
+        }
+
+        // Initialize App on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStateFromStorage();
+            renderApp();
+        });
+    </script>
+</body>
+</html>
